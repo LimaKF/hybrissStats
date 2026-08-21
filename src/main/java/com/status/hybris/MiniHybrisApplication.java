@@ -1,4 +1,4 @@
-package com.estudo.hybris;
+package com.status.hybris;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -14,7 +14,7 @@ public class MiniHybrisApplication {
     }
 }
 
-// --- 1. MODELO (A entidade que representa o negócio) ---
+// MODELO DE NEGOCIO
 class Produto {
     public String nome;
     public double precoBase;
@@ -25,10 +25,10 @@ class Produto {
     }
 }
 
-// --- 2. SERVICE (Onde a mágica do Spring e do B2B acontece) ---
+// SERVICOS (SERVICES SPRING)
 @Service
 class PrecoService {
-    // Simulando um banco de dados de descontos por CNPJ
+    // SIMULACAO DE VALORES COM DESCONTOS PARA EMPRESAS A E EMPRESAS B
     private final Map<String, Double> descontosClientes = Map.of(
         "empresa-a", 0.20, // 20% de desconto
         "empresa-b", 0.10  // 10% de desconto
@@ -40,18 +40,19 @@ class PrecoService {
     }
 }
 
-// --- 3. CONTROLLER (A porta de entrada da API) ---
+// CONTROLLER
 @RestController
 @RequestMapping("/api/ecommerce")
 class EcommerceController {
 
     private final PrecoService precoService;
 
-    // Injeção de Dependência via Construtor (Boa prática!)
+    // DEPENDENCIAS
     public EcommerceController(PrecoService precoService) {
         this.precoService = precoService;
     }
 
+    // MAPEAMENTO DE PREÇOS
     @GetMapping("/preco")
     public String obterPrecoB2B(@RequestParam String cliente) {
         Produto p = new Produto("Smartphone Samsung SDS", 5000.00);
