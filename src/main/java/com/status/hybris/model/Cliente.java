@@ -13,6 +13,9 @@ public class Cliente {
     public Cliente() {}
 
     public Cliente(String id, Double desconto) {
+        if (desconto == null) {
+            throw new IllegalArgumentException("Desconto não pode ser nulo para o cliente: " + id);
+        }
         this.id = id;
         this.desconto = desconto;
     }

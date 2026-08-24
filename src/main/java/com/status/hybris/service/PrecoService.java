@@ -22,4 +22,5 @@ public class PrecoService {
         
         return produto.getPrecoBase() * (1 - cliente.getDesconto());
     }
+    
 }

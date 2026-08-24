@@ -1,0 +1,35 @@
+<div class="bank-container">
+  <div class="card">
+    <div class="card-header">
+      <h2>Simulador de Preços</h2>
+      <p class="subtitle">Hybriss B2B</p>
+    </div>
+    
+    <div class="card-body">
+      <div class="product-info">
+        <span class="label">Produto:</span>
+        <span class="value">Smartphone Samsung SDS (R$ 5000,00)</span>
+      </div>
+      
+      <div class="form-group">
+        <label for="cliente">ID do Cliente</label>
+        <input 
+          type="text" 
+          id="cliente" 
+          [(ngModel)]="clienteId" 
+          placeholder="Ex: empresa-a, empresa-b"
+          (keyup.enter)="buscarPreco()"
+        >
+      </div>
+
+      <button class="btn-primary" (click)="buscarPreco()" [disabled]="isLoading">
+        {{ isLoading ? 'Processando...' : 'Calcular Preço Final' }}
+      </button>
+
+      <!-- Mensagem de feedback (Sucesso ou Erro) -->
+      <div *ngIf="tipoMensagem" class="alert" [ngClass]="tipoMensagem">
+        {{ mensagem }}
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hybris - Simulador B2B</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #1e1e2e; 
+            color: #cdd6f4; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            margin: 0; 
+        }
+        .container { 
+            background-color: #313244; 
+            padding: 30px; 
+            border-radius: 10px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5); 
+            text-align: center; 
+            width: 100%; 
+            max-width: 450px; 
+        }
+        input { 
+            width: calc(100% - 22px); 
+            padding: 12px; 
+            margin-bottom: 20px; 
+            border: 1px solid #45475a; 
+            border-radius: 5px; 
+            background-color: #1e1e2e; 
+            color: #cdd6f4; 
+            font-size: 16px; 
+        }
+        button { 
+            width: 100%; 
+            padding: 12px; 
+            background-color: #89b4fa; 
+            color: #11111b; 
+            border: none; 
+            border-radius: 5px; 
+            font-size: 16px; 
+            cursor: pointer; 
+            font-weight: bold; 
+            transition: background 0.3s; 
+        }
+        button:hover { 
+            background-color: #74c7ec; 
+        }
+        #resultado { 
+            margin-top: 20px; 
+            padding: 15px; 
+            border-radius: 5px; 
+            display: none; 
+            font-weight: bold; 
+            line-height: 1.5;
+        }
+        .sucesso { background-color: #a6e3a1; color: #11111b; }
+        .erro { background-color: #f38ba8; color: #11111b; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>🚀 Simulador de Preços</h2>
+        <p style="color: #a6adc8; margin-bottom: 25px;">Produto: Smartphone Samsung SDS (R$ 5000,00)</p>
+        
+        <input type="text" id="cliente" placeholder="ID do cliente (ex: empresa-a, empresa-b)">
+        <button onclick="buscarPreco()">Calcular Preço Final</button>
+        
+        <div id="resultado"></div>
+    </div>
+
+    <script>
+        async function buscarPreco() {
+            const clienteInput = document.getElementById('cliente').value.trim();
+            const resultadoDiv = document.getElementById('resultado');
+            
+            if(!clienteInput) {
+                mostrarMensagem('erro', 'Por favor, digite o ID do cliente.');
+                return;
+            }
+
+            resultadoDiv.style.display = 'none';
+
+            try {
+                // Chama a API que construímos hoje
+                const response = await fetch(`/api/ecommerce/preco?cliente=${clienteInput}`);
+                const text = await response.text();
+
+                if (response.ok) {
+                    mostrarMensagem('sucesso', text);
+                } else {
+                    mostrarMensagem('erro', text);
+                }
+            } catch (error) {
+                mostrarMensagem('erro', 'Erro ao conectar com a API. O servidor está rodando?');
+            }
+        }
+
+        function mostrarMensagem(tipo, texto) {
+            const resultadoDiv = document.getElementById('resultado');
+            resultadoDiv.className = tipo;
+            resultadoDiv.innerText = texto;
+            resultadoDiv.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
