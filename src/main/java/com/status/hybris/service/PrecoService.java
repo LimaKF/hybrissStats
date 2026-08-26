@@ -1,26 +1,42 @@
 package com.status.hybris.service;
 
-import com.status.hybris.model.Cliente;
 import com.status.hybris.model.Produto;
-import com.status.hybris.exception.ClienteNaoEncontradoException;
-import com.status.hybris.repository.ClienteRepository;
+import com.status.hybris.model.CodigoDesconto;
+import com.status.hybris.repository.EmpresaRepository;
+import com.status.hybris.repository.CodigoDescontoRepository;
 import org.springframework.stereotype.Service;
+
+import java.util.Optional;
 
 @Service
 public class PrecoService {
-    
-    private final ClienteRepository clienteRepository;
 
-    public PrecoService(ClienteRepository clienteRepository) {
-        this.clienteRepository = clienteRepository;
+    private final EmpresaRepository empresaRepository;
+    private final CodigoDescontoRepository descontoRepository;
+
+    public PrecoService(EmpresaRepository empresaRepository, CodigoDescontoRepository descontoRepository) {
+        this.empresaRepository = empresaRepository;
+        this.descontoRepository = descontoRepository;
     }
 
-    public double calcularPrecoFinal(Produto produto, String clienteId) {
-        // Agora busca no Banco de Dados. Se não achar, já lança a nossa exceção customizada!
-        Cliente cliente = clienteRepository.findById(clienteId)
-            .orElseThrow(() -> new ClienteNaoEncontradoException("Erro: Cliente '" + clienteId + "' não possui contrato ativo ou não existe."));
+    public double calcularPrecoFinal(Produto p, String clienteLogin, String codigoDescontoStr) {
+        double precoFinal = p.getPrecoBase();
+
+        // Se o cliente enviou um código, vamos tentar aplicar
+        if (codigoDescontoStr != null && !codigoDescontoStr.isBlank()) {
+            Optional<CodigoDesconto> optDesconto = descontoRepository.findByCodigo(codigoDescontoStr);
+            
+            if (optDesconto.isPresent() && optDesconto.get().isAtivo()) {
+                CodigoDesconto desconto = optDesconto.get();
+                
+                // Valida se o desconto é global ou para este produto específico
+                if (desconto.getProdutoId() == null || desconto.getProdutoId().equals(p.getId())) {
+                    double valorDesconto = precoFinal * (desconto.getPercentual() / 100.0);
+                    precoFinal -= valorDesconto;
+                }
+            }
+        }
         
-        return produto.getPrecoBase() * (1 - cliente.getDesconto());
+        return precoFinal;
     }
-    
 }

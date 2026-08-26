@@ -10,12 +10,11 @@ public class Produto {
     
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id; // Todo banco precisa de uma chave primária
+    private Long id; 
     
     private String nome;
     private double precoBase;
 
-    // O JPA (Hibernate) exige um construtor vazio
     public Produto() {}
 
     public Produto(String nome, double precoBase) {
@@ -24,6 +23,11 @@ public class Produto {
     }
 
     public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+    
     public String getNome() { return nome; }
+    public void setNome(String nome) { this.nome = nome; }
+    
     public double getPrecoBase() { return precoBase; }
+    public void setPrecoBase(double precoBase) { this.precoBase = precoBase; }
 }

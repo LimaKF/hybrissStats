@@ -1,25 +1,28 @@
 package com.status.hybris.config;
 
-import com.status.hybris.model.Cliente;
-import com.status.hybris.repository.ClienteRepository;
+import com.status.hybris.model.Empresa;
+import com.status.hybris.repository.EmpresaRepository;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.security.crypto.password.PasswordEncoder; // <-- Importante
 import org.springframework.stereotype.Component;
 
 @Component
 public class DataSeeder implements CommandLineRunner {
 
-    private final ClienteRepository clienteRepository;
+    private final EmpresaRepository empresaRepository;
+    private final PasswordEncoder passwordEncoder; // <-- Adicionar aqui
 
-    public DataSeeder(ClienteRepository clienteRepository) {
-        this.clienteRepository = clienteRepository;
+    // Atualizar o construtor para receber o PasswordEncoder
+    public DataSeeder(EmpresaRepository empresaRepository, PasswordEncoder passwordEncoder) {
+        this.empresaRepository = empresaRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     @Override
-    public void run(String... args) {
-        if (clienteRepository.count() == 0) {
-            clienteRepository.save(new Cliente("empresa-a", 0.20));
-            clienteRepository.save(new Cliente("empresa-b", 0.10));
-            clienteRepository.save(new Cliente("Gabriel", 0.30));
+    public void run(String... args) throws Exception {
+        if (empresaRepository.count() == 0) {
+            // Usando o passwordEncoder.encode() na senha!
+            empresaRepository.save(new Empresa("empresa-a", "Empresa A", passwordEncoder.encode("senha123")));
         }
     }
 }
