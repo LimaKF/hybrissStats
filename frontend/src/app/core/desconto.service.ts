@@ -12,7 +12,7 @@ export interface CodigoDesconto {
 
 @Injectable({ providedIn: 'root' })
 export class DescontoService {
-  private apiUrl = 'http://localhost:8080/api/descontos';
+  private apiUrl = '/api/descontos';
   constructor(private http: HttpClient) {}
 
   listar(): Observable<CodigoDesconto[]> { return this.http.get<CodigoDesconto[]>(this.apiUrl); }

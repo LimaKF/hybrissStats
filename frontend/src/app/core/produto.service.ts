@@ -10,7 +10,7 @@ export interface Produto {
 
 @Injectable({ providedIn: 'root' })
 export class ProdutoService {
-  private apiUrl = 'http://localhost:8080/api/produtos';
+  private apiUrl = '/api/produtos';
 
   constructor(private http: HttpClient) {}
 

@@ -11,7 +11,7 @@ export interface Empresa {
 
 @Injectable({ providedIn: 'root' })
 export class EmpresaService {
-  private apiUrl = 'http://localhost:8080/api/empresas';
+  private apiUrl = '/api/empresas';
   constructor(private http: HttpClient) {}
 
   listar(): Observable<Empresa[]> { return this.http.get<Empresa[]>(this.apiUrl); }
