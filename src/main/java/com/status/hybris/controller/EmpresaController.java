@@ -1,41 +1,35 @@
 package com.status.hybris.controller;
 
+import java.util.List;
 import com.status.hybris.model.Empresa;
-import com.status.hybris.repository.EmpresaRepository;
+import com.status.hybris.service.EmpresaService;
 import org.springframework.http.ResponseEntity;
-// Importe a classe que você usa para hashear a senha (ex: BCryptPasswordEncoder)
-import org.springframework.security.crypto.password.PasswordEncoder; 
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/empresas")
 public class EmpresaController {
 
-    private final EmpresaRepository empresaRepository;
-    private final PasswordEncoder passwordEncoder;
+    private final EmpresaService empresaService;
 
-    public EmpresaController(EmpresaRepository empresaRepository, PasswordEncoder passwordEncoder) {
-        this.empresaRepository = empresaRepository;
-        this.passwordEncoder = passwordEncoder;
+    public EmpresaController(EmpresaService empresaService) {
+        this.empresaService = empresaService;
     }
 
     @PostMapping
-    public ResponseEntity<Empresa> criarEmpresa(@RequestBody Empresa empresa) {
-        if (empresaRepository.existsById(empresa.getLogin())) {
-            return ResponseEntity.badRequest().build(); // Ou lançar exceção customizada
-        }
-        // Criptografando a senha antes de salvar
-        empresa.setSenhaHash(passwordEncoder.encode(empresa.getSenhaHash()));
-        Empresa salva = empresaRepository.save(empresa);
-        return ResponseEntity.ok(salva);
+    public ResponseEntity<Empresa> criar(@RequestBody Empresa empresa) {
+        return ResponseEntity.ok(empresaService.salvar(empresa));
     }
 
-    @DeleteMapping("/{login}")
-    public ResponseEntity<Void> deletarEmpresa(@PathVariable String login) {
-        if (!empresaRepository.existsById(login)) {
-            return ResponseEntity.notFound().build();
-        }
-        empresaRepository.deleteById(login);
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deletar(@PathVariable Long id) {
+        empresaService.deletar(id);
         return ResponseEntity.noContent().build();
     }
+
+    @GetMapping
+    public ResponseEntity<List<Empresa>> listar() {
+        return ResponseEntity.ok(empresaService.listarTodos());
+    }
+
 }

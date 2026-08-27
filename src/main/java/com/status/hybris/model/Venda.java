@@ -14,15 +14,15 @@ public class Venda {
     private Long id;
 
     private Long produtoId;
-    private String empresaLogin; 
+    private Long empresaId; // Alinhado com o escopo do projeto
     private double precoFinal;
     private LocalDateTime dataHora;
 
     public Venda() {}
 
-    public Venda(Long produtoId, String empresaLogin, double precoFinal, LocalDateTime dataHora) {
+    public Venda(Long produtoId, Long empresaId, double precoFinal, LocalDateTime dataHora) {
         this.produtoId = produtoId;
-        this.empresaLogin = empresaLogin;
+        this.empresaId = empresaId;
         this.precoFinal = precoFinal;
         this.dataHora = dataHora;
     }
@@ -33,8 +33,8 @@ public class Venda {
     public Long getProdutoId() { return produtoId; }
     public void setProdutoId(Long produtoId) { this.produtoId = produtoId; }
 
-    public String getEmpresaLogin() { return empresaLogin; }
-    public void setEmpresaLogin(String empresaLogin) { this.empresaLogin = empresaLogin; }
+    public Long getEmpresaId() { return empresaId; }
+    public void setEmpresaId(Long empresaId) { this.empresaId = empresaId; }
 
     public double getPrecoFinal() { return precoFinal; }
     public void setPrecoFinal(double precoFinal) { this.precoFinal = precoFinal; }

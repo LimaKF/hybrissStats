@@ -1,31 +1,35 @@
 package com.status.hybris.controller;
 
 import com.status.hybris.model.CodigoDesconto;
-import com.status.hybris.repository.CodigoDescontoRepository;
+import com.status.hybris.service.DescontoService;
+import java.util.List;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/descontos")
 public class DescontoController {
 
-    private final CodigoDescontoRepository repository;
+    private final DescontoService descontoService;
 
-    public DescontoController(CodigoDescontoRepository repository) {
-        this.repository = repository;
+    public DescontoController(DescontoService descontoService) {
+        this.descontoService = descontoService;
     }
 
+    // Rota POST /api/descontos/gerar
+    
     @PostMapping("/gerar")
-    public ResponseEntity<CodigoDesconto> gerarCodigo(@RequestBody CodigoDesconto request) {
-        // Gera um código alfanumérico único (Ex: HYB-A1B2C3)
-        String codigoGerado = "HYB-" + UUID.randomUUID().toString().substring(0, 6).toUpperCase();
+    public ResponseEntity<CodigoDesconto> gerar(
+            @RequestParam Long produtoId, 
+            @RequestParam Double percentual) {
         
-        request.setCodigo(codigoGerado);
-        request.setAtivo(true);
-        
-        CodigoDesconto salvo = repository.save(request);
-        return ResponseEntity.ok(salvo);
+        CodigoDesconto descontoGerado = descontoService.gerarCodigo(produtoId, percentual);
+        return ResponseEntity.ok(descontoGerado);
     }
+
+    @GetMapping
+    public ResponseEntity<List<CodigoDesconto>> listar() {
+        return ResponseEntity.ok(descontoService.listarTodos());
+    }
+    
 }

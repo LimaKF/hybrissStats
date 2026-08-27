@@ -1,40 +1,37 @@
 package com.status.hybris.controller;
 
 import com.status.hybris.model.Produto;
-import com.status.hybris.model.Venda;
-import com.status.hybris.repository.VendaRepository;
 import com.status.hybris.service.PrecoService;
-import org.springframework.web.bind.annotation.*;
-
-import java.time.LocalDateTime;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/ecommerce")
 public class EcommerceController {
 
     private final PrecoService precoService;
-    private final VendaRepository vendaRepository;
 
-    public EcommerceController(PrecoService precoService, VendaRepository vendaRepository) {
+    // Removemos o VendaRepository daqui, pois o PrecoService já cuida disso!
+    public EcommerceController(PrecoService precoService) {
         this.precoService = precoService;
-        this.vendaRepository = vendaRepository;
     }
 
     @GetMapping("/preco")
     public String obterPrecoB2B(
-            @RequestParam String cliente, 
+            @RequestParam String cliente,
             @RequestParam(required = false) String codigoDesconto) {
-        
-        Produto p = new Produto("Smartphone Samsung SDS", 5000.00);
-        p.setId(1L); 
-        
+
+        Produto p = new Produto();
+        p.setNome("Smartphone Samsung SDS");
+        p.setPrecoBase(5000.00);
+        p.setId(1L);
+
+        // O PrecoService já calcula o preço E salva a venda automaticamente no banco
         double precoFinal = precoService.calcularPrecoFinal(p, cliente, codigoDesconto);
-        
-        // Registrando a Venda automaticamente no banco
-        Venda novaVenda = new Venda(p.getId(), cliente, precoFinal, LocalDateTime.now());
-        vendaRepository.save(novaVenda);
-        
-        return String.format("Produto: %s | Cliente: %s | Código Aplicado: %s | Preço Final B2B: R$ %.2f", 
-                             p.getNome(), cliente, (codigoDesconto != null ? codigoDesconto : "Nenhum"), precoFinal);
+
+        return String.format("Produto: %s | Cliente: %s | Código Aplicado: %s | Preço Final B2B: R$ %.2f",
+                p.getNome(), cliente, (codigoDesconto != null ? codigoDesconto : "Nenhum"), precoFinal);
     }
 }

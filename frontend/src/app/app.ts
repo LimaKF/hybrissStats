@@ -1,10 +1,13 @@
 import { Component } from '@angular/core';
-import { SimuladorComponent } from './simulador/simulador.component';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [SimuladorComponent],
+  standalone: true,
+  imports: [RouterOutlet], // <-- Certifique-se de que é só o RouterOutlet aqui
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
-export class App {}
+export class App {
+  title = 'frontend';
+}

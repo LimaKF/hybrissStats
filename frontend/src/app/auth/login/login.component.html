@@ -1,0 +1,24 @@
+<div class="login-container">
+  <div class="login-card">
+    <div class="login-header">
+      <h1>Hybriss</h1>
+      <p>Portal B2B — Acesso Restrito</p>
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+      <div class="form-group">
+        <label for="login">Empresa (Login)</label>
+        <input id="login" type="text" formControlName="login" placeholder="Ex: empresa-a">
+      </div>
+
+      <div class="form-group">
+        <label for="senha">Senha</label>
+        <input id="senha" type="password" formControlName="senha" placeholder="••••••••">
+      </div>
+
+      <button type="submit" [disabled]="loginForm.invalid" class="btn-entrar">Entrar</button>
+
+      <div *ngIf="mensagemErro" class="alert-erro">{{ mensagemErro }}</div>
+    </form>
+  </div>
+</div>

@@ -11,6 +11,11 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+
+import java.util.List;
 
 @Configuration
 @EnableWebSecurity
@@ -22,47 +27,49 @@ public class SecurityConfig {
         this.jwtAuthFilter = jwtAuthFilter;
     }
 
-    // ========================================================================
-    // DIRETRIZ 1: GERENCIADOR DE AUTENTICAÇÃO
-    // Fornece a instância que o AuthController usa para validar login e senha.
-    // Sem ele, a injeção de dependência do login falha no momento do build.
-    // ========================================================================
     @Bean
     public AuthenticationManager authenticationManager(AuthenticationConfiguration authenticationConfiguration) throws Exception {
         return authenticationConfiguration.getAuthenticationManager();
     }
 
-    // ========================================================================
-    // DIRETRIZ 2: ENCRIPTADOR DE SENHAS
-    // Define o padrão BCrypt para a aplicação. É usado tanto para salvar
-    // novas senhas (ex: no DataSeeder) quanto para comparar a senha digitada.
-    // ========================================================================
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
     // ========================================================================
-    // DIRETRIZ 3: CADEIA DE FILTROS E REGRAS DE SEGURANÇA
-    // Coração do Spring Security: desativa CSRF, impõe APIs Stateless e 
-    // define quais rotas são públicas ou exigem o token JWT.
+    // CONFIGURAÇÃO DE CORS (Libera o Angular na porta 4200)
     // ========================================================================
+    @Bean
+    public CorsConfigurationSource corsConfigurationSource() {
+        CorsConfiguration configuration = new CorsConfiguration();
+        configuration.setAllowedOrigins(List.of("http://localhost:4200")); // Origem do Angular
+        configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+        configuration.setAllowedHeaders(List.of("*"));
+        configuration.setAllowCredentials(true);
+        
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        source.registerCorsConfiguration("/**", configuration);
+        return source;
+    }
+
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
-            // 3.1. Desativa proteção CSRF para permitir requisições POST, PUT e DELETE
+            // Ativa o CORS e desativa o CSRF
+            .cors(cors -> cors.configurationSource(corsConfigurationSource()))
             .csrf(csrf -> csrf.disable()) 
             
-            // 3.2. Configura a API para não guardar sessão (Stateless - exigência do JWT)
+            // Configura a API para não guardar sessão (Stateless)
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             
-            // 3.3. Mapeamento de permissões de rotas
+            // Mapeamento de permissões de rotas
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/api/auth/login").permitAll() // Rota de login é 100% livre
-                .anyRequest().authenticated()                   // Qualquer outra rota exige token
+                .requestMatchers("/api/auth/login").permitAll() // Rota de login pública
+                .anyRequest().authenticated()                  // Demais rotas exigem token
             )
             
-            // 3.4. Insere nosso filtro JWT antes do filtro de autenticação padrão do Spring
+            // Insere o filtro JWT
             .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();

@@ -1,0 +1,24 @@
+<h2>Códigos de Desconto</h2>
+
+<form [formGroup]="form" (ngSubmit)="gerar()" class="form-inline">
+  <select formControlName="produtoId">
+    <option value="" disabled selected>Selecione um produto</option>
+    <option *ngFor="let p of produtos" [value]="p.id">{{ p.nome }}</option>
+  </select>
+  <input formControlName="percentual" type="number" min="1" max="100" placeholder="% de desconto">
+  <button type="submit" [disabled]="form.invalid">Gerar código</button>
+</form>
+
+<p *ngIf="carregando">Carregando...</p>
+
+<table *ngIf="!carregando">
+  <thead><tr><th>Código</th><th>Produto</th><th>%</th><th>Ativo</th></tr></thead>
+  <tbody>
+    <tr *ngFor="let c of codigos">
+      <td><strong>{{ c.codigo }}</strong></td>
+      <td>{{ nomeProduto(c.produtoId) }}</td>
+      <td>{{ c.percentual }}%</td>
+      <td>{{ c.ativo ? 'Sim' : 'Não' }}</td>
+    </tr>
+  </tbody>
+</table>

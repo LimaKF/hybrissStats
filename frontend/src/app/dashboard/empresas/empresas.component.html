@@ -1,0 +1,20 @@
+<h2>Empresas</h2>
+
+<form [formGroup]="form" (ngSubmit)="criar()" class="form-inline">
+  <input formControlName="login" placeholder="Login (ex: empresa-c)">
+  <input formControlName="nome" placeholder="Nome da empresa">
+  <input formControlName="senhaHash" type="password" placeholder="Senha inicial">
+  <button type="submit" [disabled]="form.invalid">Adicionar</button>
+</form>
+
+<p *ngIf="carregando">Carregando...</p>
+
+<table *ngIf="!carregando">
+  <thead><tr><th>ID</th><th>Login</th><th>Nome</th><th></th></tr></thead>
+  <tbody>
+    <tr *ngFor="let e of empresas">
+      <td>{{ e.id }}</td><td>{{ e.login }}</td><td>{{ e.nome }}</td>
+      <td><button class="btn-remover" (click)="remover(e.id)">Remover</button></td>
+    </tr>
+  </tbody>
+</table>

@@ -21,7 +21,7 @@ public class EmpresaDetailsService implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String login) throws UsernameNotFoundException {
-        Empresa empresa = empresaRepository.findById(login)
+        Empresa empresa = empresaRepository.findByLogin(login)
             .orElseThrow(() -> new UsernameNotFoundException("Empresa não encontrada: " + login));
 
         return new User(empresa.getLogin(), empresa.getSenhaHash(), Collections.emptyList());

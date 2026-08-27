@@ -1,0 +1,16 @@
+<div class="dashboard-layout">
+  <aside class="sidebar">
+    <h2>Hybriss</h2>
+    <nav>
+      <a routerLink="visao-geral" routerLinkActive="ativo">Visão Geral</a>
+      <a routerLink="produtos" routerLinkActive="ativo">Produtos</a>
+      <a routerLink="empresas" routerLinkActive="ativo">Empresas</a>
+      <a routerLink="descontos" routerLinkActive="ativo">Códigos de Desconto</a>
+    </nav>
+    <button class="btn-sair" (click)="sair()">Sair</button>
+  </aside>
+
+  <main class="conteudo">
+    <router-outlet></router-outlet>
+  </main>
+</div>

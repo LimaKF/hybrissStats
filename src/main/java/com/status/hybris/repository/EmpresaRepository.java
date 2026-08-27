@@ -2,8 +2,11 @@ package com.status.hybris.repository;
 
 import com.status.hybris.model.Empresa;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.stereotype.Repository;
+import java.util.Optional;
 
-@Repository
-public interface EmpresaRepository extends JpaRepository<Empresa, String> {
+public interface EmpresaRepository extends JpaRepository<Empresa, Long> {
+    
+    // Adicione esta linha mágica aqui:
+    Optional<Empresa> findByLogin(String login);
+    
 }

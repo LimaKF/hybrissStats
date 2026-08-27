@@ -1,0 +1,18 @@
+<h2>Visão Geral</h2>
+
+<div class="cards">
+  <div class="card">
+    <span class="label">Total de vendas</span>
+    <span class="valor">{{ totalVendas }}</span>
+  </div>
+  <div class="card">
+    <span class="label">Receita total</span>
+    <span class="valor">R$ {{ receitaTotal.toFixed(2) }}</span>
+  </div>
+</div>
+
+<p *ngIf="carregando">Carregando dados...</p>
+
+<div class="grafico-container" [class.oculto]="carregando">
+  <canvas #graficoCanvas></canvas>
+</div>

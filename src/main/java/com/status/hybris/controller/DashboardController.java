@@ -1,14 +1,15 @@
 package com.status.hybris.controller;
 
+import com.status.hybris.model.Produto;
 import com.status.hybris.model.Venda;
+import com.status.hybris.repository.ProdutoRepository;
 import com.status.hybris.repository.VendaRepository;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @RestController
@@ -16,34 +17,37 @@ import java.util.stream.Collectors;
 public class DashboardController {
 
     private final VendaRepository vendaRepository;
+    private final ProdutoRepository produtoRepository;
 
-    public DashboardController(VendaRepository vendaRepository) {
+    public DashboardController(VendaRepository vendaRepository, ProdutoRepository produtoRepository) {
         this.vendaRepository = vendaRepository;
+        this.produtoRepository = produtoRepository;
     }
 
     @GetMapping("/resumo")
-    public Map<String, Object> obterResumoDashboard() {
-        List<Venda> vendas = vendaRepository.findAll();
-        
-        // 1. Calcula a Receita Total
-        double receitaTotal = vendas.stream()
-                                    .mapToDouble(Venda::getPrecoFinal)
-                                    .sum();
-        
-        // 2. Conta o Total de Vendas
-        int totalVendas = vendas.size();
-        
-        // 3. Agrupa as vendas por Produto (Ex: Produto ID 1 teve X vendas)
-        Map<Long, Long> vendasPorProduto = vendas.stream()
-                .collect(Collectors.groupingBy(Venda::getProdutoId, Collectors.counting()));
-        
-        // Monta o JSON de resposta perfeitinho pro gráfico do Angular consumir
+    public ResponseEntity<Map<String, Object>> getResumo() {
+        List<Venda> todasAsVendas = vendaRepository.findAll();
+
+        double receitaTotal = todasAsVendas.stream().mapToDouble(Venda::getPrecoFinal).sum();
+        int totalVendas = todasAsVendas.size();
+
+        Map<Long, Double> receitaPorProdutoId = todasAsVendas.stream()
+            .collect(Collectors.groupingBy(Venda::getProdutoId, Collectors.summingDouble(Venda::getPrecoFinal)));
+
+        // Troca o ID pelo nome do produto, pra ficar legível no gráfico
+        Map<String, Double> receitaPorProduto = new LinkedHashMap<>();
+        for (Map.Entry<Long, Double> entry : receitaPorProdutoId.entrySet()) {
+            String nome = produtoRepository.findById(entry.getKey())
+                .map(Produto::getNome)
+                .orElse("Produto #" + entry.getKey());
+            receitaPorProduto.put(nome, entry.getValue());
+        }
+
         Map<String, Object> resumo = new HashMap<>();
         resumo.put("totalVendas", totalVendas);
         resumo.put("receitaTotal", receitaTotal);
-        resumo.put("vendasPorProduto", vendasPorProduto);
-        resumo.put("ultimasVendas", vendas); // Manda o histórico também
-        
-        return resumo;
+        resumo.put("receitaPorProduto", receitaPorProduto);
+
+        return ResponseEntity.ok(resumo);
     }
 }
