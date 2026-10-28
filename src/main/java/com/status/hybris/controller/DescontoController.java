@@ -2,6 +2,7 @@ package com.status.hybris.controller;
 
 import com.status.hybris.model.CodigoDesconto;
 import com.status.hybris.service.DescontoService;
+import java.time.LocalTime;
 import java.util.List;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -16,20 +17,17 @@ public class DescontoController {
         this.descontoService = descontoService;
     }
 
-    // Rota POST /api/descontos/gerar
-    
     @PostMapping("/gerar")
     public ResponseEntity<CodigoDesconto> gerar(
-            @RequestParam Long produtoId, 
-            @RequestParam Double percentual) {
-        
-        CodigoDesconto descontoGerado = descontoService.gerarCodigo(produtoId, percentual);
-        return ResponseEntity.ok(descontoGerado);
+            @RequestParam Long produtoId,
+            @RequestParam @org.springframework.format.annotation.DateTimeFormat(pattern = "HH:mm") LocalTime horario) {
+
+        CodigoDesconto agendamentoGerado = descontoService.gerarCodigo(produtoId, horario);
+        return ResponseEntity.ok(agendamentoGerado);
     }
 
     @GetMapping
     public ResponseEntity<List<CodigoDesconto>> listar() {
         return ResponseEntity.ok(descontoService.listarTodos());
     }
-    
 }

@@ -1,30 +1,30 @@
-C:\Users\Admin\Desktop\HYBRISS\src\main\java\com\status\hybris\security\EmpresaDetailsService.java
-C:\Users\Admin\Desktop\HYBRISS\src\main\java\com\status\hybris\security\JwtService.java
-C:\Users\Admin\Desktop\HYBRISS\src\main\java\com\status\hybris\exception\ClienteNaoEncontradoException.java
-C:\Users\Admin\Desktop\HYBRISS\src\main\java\com\status\hybris\service\DescontoService.java
-C:\Users\Admin\Desktop\HYBRISS\src\main\java\com\status\hybris\MiniHybrisApplication.java
-C:\Users\Admin\Desktop\HYBRISS\src\main\java\com\status\hybris\controller\EcommerceController.java
-C:\Users\Admin\Desktop\HYBRISS\src\main\java\com\status\hybris\model\CodigoDesconto.java
-C:\Users\Admin\Desktop\HYBRISS\src\main\java\com\status\hybris\model\Produto.java
-C:\Users\Admin\Desktop\HYBRISS\src\main\java\com\status\hybris\controller\ProdutoController.java
-C:\Users\Admin\Desktop\HYBRISS\src\main\java\com\status\hybris\model\Empresa.java
-C:\Users\Admin\Desktop\HYBRISS\src\main\java\com\status\hybris\repository\CodigoDescontoRepository.java
-C:\Users\Admin\Desktop\HYBRISS\src\main\java\com\status\hybris\controller\DashboardController.java
-C:\Users\Admin\Desktop\HYBRISS\src\main\java\com\status\hybris\service\PrecoService.java
-C:\Users\Admin\Desktop\HYBRISS\src\main\java\com\status\hybris\security\SecurityConfig.java
-C:\Users\Admin\Desktop\HYBRISS\src\main\java\com\status\hybris\controller\DescontoController.java
-C:\Users\Admin\Desktop\HYBRISS\src\main\java\com\status\hybris\security\JwtAuthFilter.java
-C:\Users\Admin\Desktop\HYBRISS\src\main\java\com\status\hybris\repository\EmpresaRepository.java
-C:\Users\Admin\Desktop\HYBRISS\src\main\java\com\status\hybris\dto\PrecoResponseDTO.java
-C:\Users\Admin\Desktop\HYBRISS\src\main\java\com\status\hybris\repository\VendaRepository.java
-C:\Users\Admin\Desktop\HYBRISS\src\main\java\com\status\hybris\controller\AuthController.java
-C:\Users\Admin\Desktop\HYBRISS\src\main\java\com\status\hybris\dto\LoginRequestDTO.java
-C:\Users\Admin\Desktop\HYBRISS\src\main\java\com\status\hybris\service\ProdutoService.java
-C:\Users\Admin\Desktop\HYBRISS\src\main\java\com\status\hybris\dto\ErrorResponseDTO.java
-C:\Users\Admin\Desktop\HYBRISS\src\main\java\com\status\hybris\model\Venda.java
-C:\Users\Admin\Desktop\HYBRISS\src\main\java\com\status\hybris\exception\GlobalExceptionHandler.java
-C:\Users\Admin\Desktop\HYBRISS\src\main\java\com\status\hybris\service\EmpresaService.java
-C:\Users\Admin\Desktop\HYBRISS\src\main\java\com\status\hybris\controller\EmpresaController.java
-C:\Users\Admin\Desktop\HYBRISS\src\main\java\com\status\hybris\dto\LoginResponseDTO.java
-C:\Users\Admin\Desktop\HYBRISS\src\main\java\com\status\hybris\config\DataSeeder.java
-C:\Users\Admin\Desktop\HYBRISS\src\main\java\com\status\hybris\repository\ProdutoRepository.java
+C:\Users\Admin\Desktop\HYBRISS - CRM\src\main\java\com\status\hybris\controller\AuthController.java
+C:\Users\Admin\Desktop\HYBRISS - CRM\src\main\java\com\status\hybris\dto\LoginRequestDTO.java
+C:\Users\Admin\Desktop\HYBRISS - CRM\src\main\java\com\status\hybris\exception\ClienteNaoEncontradoException.java
+C:\Users\Admin\Desktop\HYBRISS - CRM\src\main\java\com\status\hybris\model\Produto.java
+C:\Users\Admin\Desktop\HYBRISS - CRM\src\main\java\com\status\hybris\MiniHybrisApplication.java
+C:\Users\Admin\Desktop\HYBRISS - CRM\src\main\java\com\status\hybris\repository\EmpresaRepository.java
+C:\Users\Admin\Desktop\HYBRISS - CRM\src\main\java\com\status\hybris\controller\EcommerceController.java
+C:\Users\Admin\Desktop\HYBRISS - CRM\src\main\java\com\status\hybris\model\CodigoDesconto.java
+C:\Users\Admin\Desktop\HYBRISS - CRM\src\main\java\com\status\hybris\repository\ProdutoRepository.java
+C:\Users\Admin\Desktop\HYBRISS - CRM\src\main\java\com\status\hybris\controller\EmpresaController.java
+C:\Users\Admin\Desktop\HYBRISS - CRM\src\main\java\com\status\hybris\security\EmpresaDetailsService.java
+C:\Users\Admin\Desktop\HYBRISS - CRM\src\main\java\com\status\hybris\config\DataSeeder.java
+C:\Users\Admin\Desktop\HYBRISS - CRM\src\main\java\com\status\hybris\controller\DescontoController.java
+C:\Users\Admin\Desktop\HYBRISS - CRM\src\main\java\com\status\hybris\repository\CodigoDescontoRepository.java
+C:\Users\Admin\Desktop\HYBRISS - CRM\src\main\java\com\status\hybris\controller\DashboardController.java
+C:\Users\Admin\Desktop\HYBRISS - CRM\src\main\java\com\status\hybris\security\JwtAuthFilter.java
+C:\Users\Admin\Desktop\HYBRISS - CRM\src\main\java\com\status\hybris\service\ProdutoService.java
+C:\Users\Admin\Desktop\HYBRISS - CRM\src\main\java\com\status\hybris\dto\PrecoResponseDTO.java
+C:\Users\Admin\Desktop\HYBRISS - CRM\src\main\java\com\status\hybris\security\JwtService.java
+C:\Users\Admin\Desktop\HYBRISS - CRM\src\main\java\com\status\hybris\model\Empresa.java
+C:\Users\Admin\Desktop\HYBRISS - CRM\src\main\java\com\status\hybris\dto\LoginResponseDTO.java
+C:\Users\Admin\Desktop\HYBRISS - CRM\src\main\java\com\status\hybris\repository\VendaRepository.java
+C:\Users\Admin\Desktop\HYBRISS - CRM\src\main\java\com\status\hybris\service\DescontoService.java
+C:\Users\Admin\Desktop\HYBRISS - CRM\src\main\java\com\status\hybris\dto\ErrorResponseDTO.java
+C:\Users\Admin\Desktop\HYBRISS - CRM\src\main\java\com\status\hybris\service\PrecoService.java
+C:\Users\Admin\Desktop\HYBRISS - CRM\src\main\java\com\status\hybris\exception\GlobalExceptionHandler.java
+C:\Users\Admin\Desktop\HYBRISS - CRM\src\main\java\com\status\hybris\security\SecurityConfig.java
+C:\Users\Admin\Desktop\HYBRISS - CRM\src\main\java\com\status\hybris\service\EmpresaService.java
+C:\Users\Admin\Desktop\HYBRISS - CRM\src\main\java\com\status\hybris\model\Venda.java
+C:\Users\Admin\Desktop\HYBRISS - CRM\src\main\java\com\status\hybris\controller\ProdutoController.java

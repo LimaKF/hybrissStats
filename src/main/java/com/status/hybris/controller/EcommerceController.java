@@ -7,13 +7,14 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.time.LocalDate;
+
 @RestController
 @RequestMapping("/api/ecommerce")
 public class EcommerceController {
 
     private final PrecoService precoService;
 
-    // Removemos o VendaRepository daqui, pois o PrecoService já cuida disso!
     public EcommerceController(PrecoService precoService) {
         this.precoService = precoService;
     }
@@ -25,13 +26,12 @@ public class EcommerceController {
 
         Produto p = new Produto();
         p.setNome("Smartphone Samsung SDS");
-        p.setPrecoBase(5000.00);
+        p.setData(LocalDate.now());
         p.setId(1L);
 
-        // O PrecoService já calcula o preço E salva a venda automaticamente no banco
         double precoFinal = precoService.calcularPrecoFinal(p, cliente, codigoDesconto);
 
-        return String.format("Produto: %s | Cliente: %s | Código Aplicado: %s | Preço Final B2B: R$ %.2f",
-                p.getNome(), cliente, (codigoDesconto != null ? codigoDesconto : "Nenhum"), precoFinal);
+        return String.format("Produto: %s | Data: %s | Cliente: %s | Código Aplicado: %s | Preço Final B2B: R$ %.2f",
+                p.getNome(), p.getData(), cliente, (codigoDesconto != null ? codigoDesconto : "Nenhum"), precoFinal);
     }
 }

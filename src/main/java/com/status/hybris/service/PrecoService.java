@@ -18,8 +18,7 @@ public class PrecoService {
     private final CodigoDescontoRepository descontoRepository;
     private final VendaRepository vendaRepository;
 
-    // Apenas UM construtor com todas as injeções de dependência
-    public PrecoService(EmpresaRepository empresaRepository, 
+    public PrecoService(EmpresaRepository empresaRepository,
                         CodigoDescontoRepository descontoRepository,
                         VendaRepository vendaRepository) {
         this.empresaRepository = empresaRepository;
@@ -28,34 +27,35 @@ public class PrecoService {
     }
 
     public double calcularPrecoFinal(Produto p, String clienteLogin, String codigoDescontoStr) {
-        double precoFinal = p.getPrecoBase();
+        // TODO: sem preço no Produto (agora é "data"), esse valor é só um placeholder.
+        // Ajustar assim que soubermos como o Venda.java vai representar isso.
+        double precoFinal = 0.0;
 
-        // 1. Aplica o desconto se o código for válido
+        // 1. Valida o horário/código, sem travar por conflito de agenda
         if (codigoDescontoStr != null && !codigoDescontoStr.isBlank()) {
             Optional<CodigoDesconto> optDesconto = descontoRepository.findByCodigo(codigoDescontoStr);
-            
+
             if (optDesconto.isPresent() && optDesconto.get().isAtivo()) {
-                CodigoDesconto desconto = optDesconto.get();
-                
-                // Valida se o desconto é global ou para este produto específico
-                if (desconto.getProdutoId() == null || desconto.getProdutoId().equals(p.getId())) {
-                    double valorDesconto = precoFinal * (desconto.getPercentual() / 100.0);
-                    precoFinal -= valorDesconto;
+                CodigoDesconto agendamento = optDesconto.get();
+
+                // Confirma que o horário é global ou pertence a este produto
+                if (agendamento.getProdutoId() == null || agendamento.getProdutoId().equals(p.getId())) {
+                    // Horário válido e ativo — não há bloqueio por conflito de agenda,
+                    // apenas confirmamos a validade do código.
                 }
             }
         }
-        
+
         // 2. Registra a Venda automaticamente no banco
         Venda venda = new Venda();
         venda.setProdutoId(p.getId());
         venda.setPrecoFinal(precoFinal);
         venda.setDataHora(LocalDateTime.now());
-        
-        // Busca a empresa pelo login (fornecido na requisição) para atrelar o ID
+
         empresaRepository.findByLogin(clienteLogin).ifPresent(emp -> {
             venda.setEmpresaId(emp.getId());
         });
-        
+
         vendaRepository.save(venda);
 
         return precoFinal;

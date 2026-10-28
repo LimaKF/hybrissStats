@@ -4,30 +4,31 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import java.time.LocalDate;
 
 @Entity
 public class Produto {
-    
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id; 
-    
+    private Long id;
+
     private String nome;
-    private double precoBase;
+    private LocalDate data;
 
     public Produto() {}
 
-    public Produto(String nome, double precoBase) {
+    public Produto(String nome, LocalDate data) {
         this.nome = nome;
-        this.precoBase = precoBase;
+        this.data = data;
     }
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
-    
+
     public String getNome() { return nome; }
     public void setNome(String nome) { this.nome = nome; }
-    
-    public double getPrecoBase() { return precoBase; }
-    public void setPrecoBase(double precoBase) { this.precoBase = precoBase; }
+
+    public LocalDate getData() { return data; }
+    public void setData(LocalDate data) { this.data = data; }
 }
