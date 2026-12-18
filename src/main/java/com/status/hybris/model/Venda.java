@@ -17,6 +17,7 @@ public class Venda {
     private Long empresaId; // Alinhado com o escopo do projeto
     private double precoFinal;
     private LocalDateTime dataHora;
+    private double precoVenda;
 
     public Venda() {}
 
@@ -41,4 +42,7 @@ public class Venda {
 
     public LocalDateTime getDataHora() { return dataHora; }
     public void setDataHora(LocalDateTime dataHora) { this.dataHora = dataHora; }
+
+    public double getPrecovenda() { return precoVenda; }
+    public void setPrecovenda(Double precoVenda) { this.precoVenda = precoVenda; }
 }
